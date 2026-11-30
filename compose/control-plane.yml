@@ -184,7 +184,7 @@ services:
       retries: 30
       start_period: 60s
     volumes:
-      - keycloak-control-plane-db-data:/var/lib/postgresql/data
+      - ./keycloak-control-plane-db-data:/var/lib/postgresql/data
     networks:
       - keycloak-control-plane-db-net
 
@@ -224,7 +224,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: control-plane-db-1:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: control-plane-db-1:5432
     volumes:
-      - control-plane-db-1-data:/var/lib/postgresql/data
+      - ./control-plane-db-1-data:/var/lib/postgresql/data
 
   control-plane-db-2:
     <<: *control-plane-db-base
@@ -235,7 +235,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: control-plane-db-2:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: control-plane-db-2:5432
     volumes:
-      - control-plane-db-2-data:/var/lib/postgresql/data
+      - ./control-plane-db-2-data:/var/lib/postgresql/data
 
 
 
@@ -248,8 +248,3 @@ networks:
   # Operators' Keycloak and its database
   keycloak-control-plane-db-net:
     driver: bridge
-
-volumes:
-  control-plane-db-1-data:
-  control-plane-db-2-data:
-  keycloak-control-plane-db-data:

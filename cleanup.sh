@@ -12,4 +12,5 @@ echo "Stopping services"
 docker compose down --volumes --remove-orphans
 
 echo "Deleting database files"
-rm -rf keycloak-db-data keycloak-dc-1-db-data keycloak-dc-2-db-data
+rm -rf *db*data
+rm -rf *etcd*data

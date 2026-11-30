@@ -192,7 +192,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: keycloak-db-1:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: keycloak-db-1:5432
     volumes:
-      - keycloak-db-1-data:/var/lib/postgresql/data
+      - ./keycloak-db-1-data:/var/lib/postgresql/data
 
   keycloak-db-2:
     <<: *keycloak-db-base
@@ -203,7 +203,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: keycloak-db-2:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: keycloak-db-2:5432
     volumes:
-      - keycloak-db-2-data:/var/lib/postgresql/data
+      - ./keycloak-db-2-data:/var/lib/postgresql/data
 
 
 networks:
@@ -213,10 +213,6 @@ networks:
   # Central Keycloak database cluster: Patroni nodes and their load balancer.
   keycloak-db-net:
     driver: bridge
-
-volumes:
-  keycloak-db-1-data:
-  keycloak-db-2-data:
 
 secrets: # I segreti per keycloak devono avere la sintassi <nome_realm>_<nomesegreto>. Nel nostro caso il realm creato è "babylon"
   babylon_CONTROL-PLANE-CENTRAL-KEYCLOAK-CLIENT-SECRET:

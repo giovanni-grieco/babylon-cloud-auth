@@ -5,6 +5,7 @@
 keycloak-db-data/
 keycloak-dc-*-db-data/
 *db*data*/
+*etcd*data*/
 state-kv/
 nats/
 accesstoken.json

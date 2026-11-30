@@ -27,7 +27,7 @@ services:
       ETCD_ADVERTISE_CLIENT_URLS: http://control-plane-etcd-1:2379
       ETCD_INITIAL_ADVERTISE_PEER_URLS: http://control-plane-etcd-1:2380
     volumes:
-      - control-plane-etcd-1-data:/etcd-data
+      - ./control-plane-etcd-1-data:/etcd-data
 
   control-plane-etcd-2:
     <<: *control-plane-etcd-base
@@ -38,7 +38,7 @@ services:
       ETCD_ADVERTISE_CLIENT_URLS: http://control-plane-etcd-2:2379
       ETCD_INITIAL_ADVERTISE_PEER_URLS: http://control-plane-etcd-2:2380
     volumes:
-      - control-plane-etcd-2-data:/etcd-data
+      - ./control-plane-etcd-2-data:/etcd-data
 
   control-plane-etcd-3:
     <<: *control-plane-etcd-base
@@ -49,15 +49,9 @@ services:
       ETCD_ADVERTISE_CLIENT_URLS: http://control-plane-etcd-3:2379
       ETCD_INITIAL_ADVERTISE_PEER_URLS: http://control-plane-etcd-3:2380
     volumes:
-      - control-plane-etcd-3-data:/etcd-data
+      - ./control-plane-etcd-3-data:/etcd-data
 
 
 networks:
   central-etcd-net:
     driver: bridge
-
-
-volumes:
-  control-plane-etcd-1-data:
-  control-plane-etcd-2-data:
-  control-plane-etcd-3-data:

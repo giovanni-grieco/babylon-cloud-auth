@@ -23,5 +23,9 @@ public class Post {
     private String title;
     private String body;
     private String author;
-    private List<String> accessList;
+    private List<String> allowedEmails;
+
+    public boolean canAccessPost(String email){
+        return email.equals(this.author) || allowedEmails.contains(email);
+    }
 }

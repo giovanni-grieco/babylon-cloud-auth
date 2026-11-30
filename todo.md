@@ -14,6 +14,10 @@
 
 - Scalare orizzontalmente il keycloak centrale (FATTO, però con quantità fissa)
 
+- Gestire la collisione tra B2B e B2C se hanno la stessa email. Far scegliere all'utente con quale realm loggarsi.
+
+- Decidere cosa fare con i B2C... Potenzialmente, per adesso, bisogna rimuoverli.
+
 - Cambiare i temi dei keycloak
 
 - Implementare un sistema di notifiche utente che gli dice quando la riconciliazione è state effettuata con successo se ha deciso di cambiare username. Il control plane fa la verifica del caso quando la riconciliazione avviene
