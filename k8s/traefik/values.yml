@@ -1,0 +1,81 @@
+# Enable Kubernetes CRDs (IngressRoute, Middleware) and disable Consul/file providers
+providers:
+  kubernetesCRD:
+    enabled: true
+    allowCrossNamespace: true # allows IngressRoutes in app namespaces to reference Middleware in auth/traefik namespace
+  kubernetesIngress:
+    enabled: true
+  kubernetesGateway:
+    enabled: false
+  file:
+    enabled: false
+
+# Matches `entryPoints: [web]` in your dynamic.yml and lab HTTP setup
+ports:
+  web:
+    port: 8000
+    exposedPort: 80
+  websecure:
+    port: 8443
+    exposedPort: 443
+
+ingressRoute:
+  dashboard:
+    enabled: true
+
+# Optional: if you prefer defining the ForwardAuth middleware directly in Helm values
+extraObjects:
+  - apiVersion: traefik.io/v1alpha1
+    kind: Middleware
+    metadata:
+      name: auth-middleware
+      namespace: default
+      spec:
+        forwardAuth:
+          address: "http://oauth2-proxy.default.svc.cluster.local:4180/oauth2/auth"
+          trustForwardHeader: true
+          authResponseHeaders:
+            - "X-Auth-Request-User"
+            - "X-Auth-Request-Preferred-Username"
+            - "X-Auth-Request-Email"
+            - "X-Auth-Request-Groups"
+            - "X-Auth-Request-Access-Token"
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: gateway-routes
+  namespace: default
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/doOperation`)
+      kind: Rule
+      middlewares:
+        - name: auth-middleware
+          namespace: auth
+      services:
+        - name: mock
+          port: 8080
+
+    - match: PathPrefix(`/post`) || PathPrefix(`/posts`)
+      kind: Rule
+      middlewares:
+        - name: auth-middleware
+          namespace: auth
+      services:
+        - name: blog-svc
+          port: 8080
+
+    - match: PathPrefix(`/oauth2/`)
+      kind: Rule
+      services:
+        - name: oauth2-proxy
+          port: 4180
+
+    - match: Path(`/`)
+      kind: Rule
+      services:
+        - name: mock
+          port: 8080
