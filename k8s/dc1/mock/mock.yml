@@ -3,6 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mock-deployment
+  namespace: dc1
   labels:
     app: mock
 spec:
@@ -35,6 +36,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mock-svc
+  namespace: dc1
 spec:
   type: ClusterIP
   selector:

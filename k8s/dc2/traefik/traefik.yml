@@ -3,6 +3,7 @@ apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: gateway-routes
+  namespace: dc2
 spec:
   entryPoints:
     - web
@@ -39,6 +40,7 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: auth-middleware
+  namespace: dc2
 spec:
   forwardAuth:
     address: "http://oauth2-proxy-svc:4180/oauth2/auth"

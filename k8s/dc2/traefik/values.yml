@@ -1,0 +1,43 @@
+providers:
+  kubernetesCRD:
+    enabled: true
+    allowCrossNamespace: false
+    namespaces:
+      - dc2
+  kubernetesIngress:
+    enabled: false
+  kubernetesGateway:
+    enabled: false
+  file:
+    enabled: false
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+
+ports:
+  web:
+    port: 8000
+    exposedPort: 80
+  websecure:
+    port: 8443
+    exposedPort: 443
+
+ingressClass:
+  enabled: false
+
+ingressRoute:
+  dashboard:
+    enabled: false
+
+service:
+  spec:
+    type: ClusterIP

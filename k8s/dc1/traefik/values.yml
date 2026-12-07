@@ -1,10 +1,11 @@
-# Enable Kubernetes CRDs (IngressRoute, Middleware) and disable Consul/file providers
 providers:
   kubernetesCRD:
     enabled: true
-    allowCrossNamespace: true # allows IngressRoutes in app namespaces to reference Middleware in auth/traefik namespace
+    allowCrossNamespace: false
+    namespaces:
+      - dc1
   kubernetesIngress:
-    enabled: true
+    enabled: false
   kubernetesGateway:
     enabled: false
   file:
@@ -22,7 +23,6 @@ autoscaling:
           type: Utilization
           averageUtilization: 70
 
-# Matches `entryPoints: [web]` in your dynamic.yml and lab HTTP setup
 ports:
   web:
     port: 8000
@@ -31,6 +31,13 @@ ports:
     port: 8443
     exposedPort: 443
 
+ingressClass:
+  enabled: false
+
 ingressRoute:
   dashboard:
     enabled: false
+
+service:
+  spec:
+    type: ClusterIP

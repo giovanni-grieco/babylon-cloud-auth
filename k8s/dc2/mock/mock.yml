@@ -1,0 +1,49 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-deployment
+  namespace: dc2
+  labels:
+    app: mock
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mock
+  template:
+    metadata:
+      labels:
+        app: mock
+    spec:
+      containers:
+        - name: mock-container
+          image: mock:dev
+          ports: 
+            - containerPort: 8888
+          env:
+            - name: REALM
+              value: dc2
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-svc
+  namespace: dc2
+spec:
+  type: ClusterIP
+  selector:
+    app: mock
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 8888
+
