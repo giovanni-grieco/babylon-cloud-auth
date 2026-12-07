@@ -137,6 +137,7 @@ services:
     environment:
       <<: *realm-env
       CONSUL_ADDR: consul
+      SELF_REGISTER: True
     networks:
       - cluster-net-1
     depends_on:
@@ -150,6 +151,7 @@ services:
     environment:
       <<: *realm-env
       CONSUL_ADDR: consul
+      SELF_REGISTER: True
     networks:
       - cluster-net-1
     depends_on:

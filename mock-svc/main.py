@@ -29,6 +29,7 @@ class HealthCheckFilter(logging.Filter):
 
 logging.getLogger("werkzeug").addFilter(HealthCheckFilter())
 
+SELF_REGISTER = os.getenv("SELF_REGISTER", "False") == "True"
 SERVICE_NAME = "mock"
 SERVICE_PORT = 8888
 CONSUL_ADDR = os.getenv("CONSUL_ADDR", "consul")
@@ -98,9 +99,11 @@ def handle_signal(signum, frame):
     sys.exit(0)
 
 
-threading.Thread(target=register_loop, daemon=True).start()
-signal.signal(signal.SIGTERM, handle_signal)
-signal.signal(signal.SIGINT, handle_signal)
+
+if SELF_REGISTER :
+    threading.Thread(target=register_loop, daemon=True).start()
+    signal.signal(signal.SIGTERM, handle_signal)
+    signal.signal(signal.SIGINT, handle_signal)
 
 
 @app.route("/health")
