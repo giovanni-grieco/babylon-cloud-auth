@@ -3,11 +3,11 @@ FROM golang:1.27 AS builder
 WORKDIR /src/control-plane-svc
 
 # Standard library only, so there's no go.sum and nothing to download.
-COPY control-plane-svc/go.mod ./
+COPY ./go.mod ./
+
 RUN go mod download
 
-
-COPY control-plane-svc ./
+COPY ./ ./
 
 #RUN go test ./... && CGO_ENABLED=0 GOOS=linux go build -trimpath -o /control-plane-svc .
 

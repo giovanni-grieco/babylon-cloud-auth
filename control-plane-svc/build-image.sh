@@ -1,0 +1,1 @@
+docker buildx build -t control-plane:dev .
