@@ -1,1 +1,1 @@
-minikube tunnel
+minikube tunnel --bind-address 127.0.0.1

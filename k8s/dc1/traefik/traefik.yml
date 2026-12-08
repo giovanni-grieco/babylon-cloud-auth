@@ -27,7 +27,7 @@ spec:
     - match: PathPrefix(`/oauth2/`)
       kind: Rule
       services:
-        - name: oauth2-proxy-svc
+        - name: realm-oauth2-proxy-svc
           port: 4180
 
     - match: Path(`/`)
@@ -43,7 +43,7 @@ metadata:
   namespace: dc1
 spec:
   forwardAuth:
-    address: "http://oauth2-proxy-svc:4180/oauth2/auth"
+    address: "http://realm-oauth2-proxy-svc:4180/oauth2/auth"
     trustForwardHeader: true
     authResponseHeaders:
       - "X-Auth-Request-User"
