@@ -48,33 +48,16 @@ spec:
             - name: realm-import
               mountPath: /opt/keycloak/data/import
               readOnly: true
+          envFrom:
+            - secretRef:
+                name: auth-secret
           env:
             - name: HRD_ORACLE_URL
               value: "http://control-plane-svc.control-plane.svc.cluster.local:8081/api/v1/discover"
             - name: KC_DB
               value: "postgres"
             - name: KC_DB_URL
-              value: "jdbc:postgresql://auth-db-pooler:5432/auth"
-            - name: KC_DB_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: auth-db-secret
-                  key: username
-            - name: KC_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: auth-db-secret
-                  key: password
-            - name: KC_BOOTSTRAP_ADMIN_USERNAME
-              valueFrom:
-                secreKeyRef:
-                  name: auth-secret
-                  key: KC_BOOTSTRAP_ADMIN_USERNAME
-            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
-              valueFrom:
-                secreKeyRef:
-                  name: auth-secret
-                  key: KC_BOOTSTRAP_ADMIN_PASSWORD
+              value: "jdbc:postgresql://auth-db-cluster-rw:5432/auth"
             - name: KC_HOSTNAME
               value: "auth.babylon.test"
             - name: KC_PROXY_HEADERS
