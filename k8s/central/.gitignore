@@ -1,1 +1,3 @@
 auth-db-secret.yml
+auth-secret.yml
+auth-vault.yml
