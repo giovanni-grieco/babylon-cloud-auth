@@ -1,6 +1,8 @@
 x-keycloak-env: &keycloak-env
   KC_DB: "postgres"
+  KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
   KC_DB_USERNAME: "keycloak"
+  KC_DB_PASSWORD: ${CENTRAL_KC_DB_PASSWORD:?run start.sh or copy .env.example to .env}
   KC_HEALTH_ENABLED: "true"
   KC_METRICS_ENABLED: "true"
   KC_CACHE: "ispn"
@@ -12,9 +14,6 @@ x-keycloak-env: &keycloak-env
   KC_DB_POOL_INITIAL_SIZE: "5"
   KC_DB_POOL_MIN_SIZE: "5"
   KC_DB_POOL_MAX_SIZE: "30"
-
-  KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
-  KC_DB_PASSWORD: ${CENTRAL_KC_DB_PASSWORD:?run start.sh or copy .env.example to .env}
   KC_BOOTSTRAP_ADMIN_USERNAME: ${CENTRAL_KC_ADMIN_USERNAME:?run start.sh or copy .env.example to .env}
   KC_BOOTSTRAP_ADMIN_PASSWORD: ${CENTRAL_KC_ADMIN_PASSWORD:?run start.sh or copy .env.example to .env}
   HRD_ORACLE_URL: http://control-plane:8081/api/v1/discover
