@@ -1,0 +1,13 @@
+# k8s/central/auth-vault-secret.yml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: auth-vault
+  namespace: central
+type: Opaque
+stringData:
+  babylon_CONTROL-PLANE-CENTRAL-KEYCLOAK-CLIENT-SECRET: "<value>"
+  babylon_OAUTH2-PROXY-OIDC-CLIENT-SECRET: "<value>"
+  babylon_CENTRAL-KEYCLOAK-DC1-BROKER-SECRET: "<value>"
+  babylon_CENTRAL-KEYCLOAK-DC2-BROKER-SECRET: "<value>"
+  babylon_CONTROL-PLANE-CLIENT-SECRET: "<value>"

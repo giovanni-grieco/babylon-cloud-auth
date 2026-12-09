@@ -163,7 +163,6 @@ metadata:
   name: edge-nginx
   namespace: edge
 spec:
-  replicas: 2
   selector:
     matchLabels:
       app: edge-nginx
@@ -209,3 +208,23 @@ spec:
       port: 80
       targetPort: http
       protocol: TCP
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: edge-nginx-autoscaler
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: edge-nginx
+    namespace: edge
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
