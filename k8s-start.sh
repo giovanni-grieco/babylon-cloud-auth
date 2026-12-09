@@ -1,4 +1,5 @@
 ./k8s-configure.sh
+./k8s-create-namespaces.sh
 ./k8s-create-secrets.sh
 
 apply() {
@@ -9,7 +10,23 @@ apply() {
     kubectl apply -f k8s/$ns/traefik/traefik.yml -n $ns
 }
 
+apply_edge() {
+    kubectl apply -f k8s/edge/nginx.yml -n edge
+}
+
+apply_central() {
+    kubectl apply -f k8s/central/auth-db.yml -n central
+    kubectl apply -f k8s/central/auth-cfg.yml -n central
+    kubectl apply -f k8s/central/auth.yml -n central
+}
+
+apply_control_plane() {
+    kubectl apply -f k8s/control-plane/auth-db.yml -n control-plane
+}
+
 apply dc1
 apply dc2
+apply_central
+apply_control_plane
+apply_edge
 
-kubectl apply -f k8s/edge/nginx.yml -n edge
