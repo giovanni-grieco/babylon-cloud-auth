@@ -15,20 +15,20 @@ spec:
 
   storage:
     size: 1Gi
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Pooler
-metadata:
-  name: auth-db-pooler
-  namespace: central
-spec:
-  cluster:
-    name: auth-db-cluster
-  instances: 2
-  type: rw
-  pgbouncer:
-    poolMode: transaction
-    parameters:
-      default_pool_size: "25"
-      max_client_conn: "200"
----
+#---
+#apiVersion: postgresql.cnpg.io/v1
+#kind: Pooler
+#metadata:
+#  name: auth-db-pooler
+#  namespace: central
+#spec:
+#  cluster:
+#    name: auth-db-cluster
+#  instances: 2
+#  type: rw
+#  pgbouncer:
+#    poolMode: transaction
+#    parameters:
+#      default_pool_size: "25"
+#      max_client_conn: "200"
+#---

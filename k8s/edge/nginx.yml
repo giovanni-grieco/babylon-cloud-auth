@@ -47,31 +47,31 @@ data:
         # Central Keycloak (auth.babylon.test)
         upstream keycloak {
             zone keycloak 64k;
-            server auth-svc.central.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
+            server auth.central.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
         }
 
         # DC Keycloak (auth.dc1.babylon.test)
         upstream keycloak_dc1 {
             zone keycloak_dc1 64k;
-            server auth-svc.dc1.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
+            server auth.dc1.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
         }
 
         # DC Keycloak (auth.dc2.babylon.test)
         upstream keycloak_dc2 {
             zone keycloak_dc2 64k;
-            server auth-svc.dc2.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
+            server auth.dc2.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
         }
 
         # Operators' Keycloak (auth.control-plane.babylon.test)
         upstream keycloak_control_plane {
             zone keycloak_control_plane 64k;
-            server auth-svc.control-plane.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
+            server auth.control-plane.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
         }
 
         # Control plane app (control-plane.babylon.test)
         upstream control_plane {
             zone control_plane 64k;
-            server control-plane-svc.control-plane.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
+            server control-plane.control-plane.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
         }
 
         server {

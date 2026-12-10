@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: auth-svc
+  name: auth
   namespace: central
   labels:
     app: auth
@@ -11,6 +11,8 @@ spec:
   selector:
     app: auth
   ports:
+    # Headless: DNS returns the pod IPs and there is no port translation, so
+    # clients must dial the container port directly.
     - name: http
       port: 8080
     - name: jgroups
@@ -22,7 +24,7 @@ metadata:
   name: auth
   namespace: central
 spec:
-  serviceName: auth-svc
+  serviceName: auth
   replicas: 2
   selector:
     matchLabels:
@@ -53,7 +55,7 @@ spec:
                 name: auth-secret
           env:
             - name: HRD_ORACLE_URL
-              value: "http://control-plane-svc.control-plane.svc.cluster.local:8081/api/v1/discover"
+              value: "http://control-plane.control-plane.svc.cluster.local:8081/api/v1/discover"
             - name: KC_DB
               value: "postgres"
             - name: KC_DB_URL
@@ -73,7 +75,7 @@ spec:
             - name: KC_CACHE_STACK
               value: "kubernetes"
             - name: jgroups.dns.query
-              value: "auth-svc.central.svc.cluster.local"
+              value: "auth.central.svc.cluster.local"
             - name: JAVA_OPTS_KC_HEAP
               value: "-XX:MaxRAMPercentage=70.0"
           resources:
