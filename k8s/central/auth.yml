@@ -25,7 +25,6 @@ metadata:
   namespace: central
 spec:
   serviceName: auth
-  replicas: 2
   selector:
     matchLabels:
       app: auth
@@ -124,7 +123,7 @@ spec:
     apiVersion: apps/v1
     kind: StatefulSet
     name: auth
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 10
   metrics:
     - type: Resource
