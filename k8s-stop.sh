@@ -12,6 +12,8 @@ delete_edge(){
 }
 
 delete_central(){
+    kubectl delete -f k8s/central/auth.yml -n central
+    kubectl delete -f k8s/central/auth-cfg.yml -n central
     kubectl delete -f k8s/central/auth-db.yml -n central
 }
 

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: control-plane-cfg
+data:
+  config.json: |
+    [
+      {
+        "id": "dc-1",
+        "name": "DC 1",
+        "baseURL": "http://auth.dc1.babylon.test",
+        "realm": "babylon",
+        "clientID": "control-plane",
+        "secretEnv": "DC1_CONTROL_PLANE_KEYCLOAK_CLIENT_SECRET"
+      },
+      {
+        "id": "dc-2",
+        "name": "DC 2",
+        "baseURL": "http://auth.dc2.babylon.test",
+        "realm": "babylon",
+        "clientID": "control-plane",
+        "secretEnv": "DC2_CONTROL_PLANE_KEYCLOAK_CLIENT_SECRET"
+      }
+    ]
+

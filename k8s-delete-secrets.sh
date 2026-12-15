@@ -1,14 +1,14 @@
 #!/bin/sh
 delete_secret() {
     ns=$1
-    kubectl -n "$ns" delete secret realm-oauth2-proxy-secrets
+    kubectl delete -f k8s/$ns/oauth2-proxy/realm-oauth2-proxy-secret.yml -n $ns
 }
 
 delete_central_secret() {
     kubectl delete -f k8s/central/auth-db-secret.yml -n central
     kubectl delete -f k8s/central/auth-secret.yml -n central
     kubectl delete -f k8s/central/auth-vault.yml -n central
-    kubectl delete -f delete secret oauth2-proxy-secret -n central
+    kubectl delete -f k8s/central/oauth2-proxy-secret.yml -n central
 }
 
 delete_control_plane_secret() {
