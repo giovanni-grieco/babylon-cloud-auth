@@ -14,6 +14,11 @@
 
 - Scalare orizzontalmente il keycloak centrale (FATTO, però con quantità fissa)
 
+- Passaggio completo a kubernetes (scalabilità orizzontale automatica. Configurazione più semplice!)
+-- Passare il blog-svc
+-- creare gli auth di reame
+-- creare il control-plane+auth di control-plane
+
 - Gestire la collisione tra B2B e B2C se hanno la stessa email. Far scegliere all'utente con quale realm loggarsi.
 
 - Decidere cosa fare con i B2C... Potenzialmente, per adesso, bisogna rimuoverli.

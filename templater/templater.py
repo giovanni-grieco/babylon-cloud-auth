@@ -4,9 +4,8 @@ based on secret and changing values
 """
 from pathlib import Path
 from string import Template
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 import argparse
-import os
 import sys
 
 parser = argparse.ArgumentParser(
@@ -21,8 +20,12 @@ args = parser.parse_args()
 
 
 
-ok = load_dotenv(args.envfile) 
-if not ok:
+env = {
+    key: value
+    for key, value in dotenv_values(args.envfile).items()
+    if value is not None
+}
+if not env:
     print(f"No environment variables found at {args.envfile}")
     sys.exit(1)
 
@@ -36,7 +39,7 @@ if template_path.suffix != ".template":
 with open(template_path) as template_file:
     template = template_file.read()
     try:
-        rendered = Template(template).substitute(os.environ)
+        rendered = Template(template).substitute(env)
     except KeyError as e:
         print(f"Error: missing value for placeholder '{e.args[0]}' in {template_path}")
         sys.exit(1)
