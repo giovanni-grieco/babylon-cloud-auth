@@ -35,14 +35,14 @@ if template_path.suffix != ".template":
 
 with open(template_path) as template_file:
     template = template_file.read()
-
-try:
-    rendered = Template(template).substitute(os.environ)
-except KeyError as e:
-    print(f"Error: missing value for placeholder '{e.args[0]}' in {template_path}")
-    sys.exit(1)
+    try:
+        rendered = Template(template).substitute(os.environ)
+    except KeyError as e:
+        print(f"Error: missing value for placeholder '{e.args[0]}' in {template_path}")
+        sys.exit(1)
 
 output_path = template_path.with_suffix("")  # strips the trailing '.template'
+
 with open(output_path, "w") as output_file:
     output_file.write(rendered)
 
