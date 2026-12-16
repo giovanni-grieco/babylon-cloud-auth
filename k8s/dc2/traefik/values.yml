@@ -4,6 +4,7 @@ providers:
     allowCrossNamespace: false
     namespaces:
       - dc2
+      - dc1
   kubernetesIngress:
     enabled: false
   kubernetesGateway:

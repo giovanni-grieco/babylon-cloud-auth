@@ -21,7 +21,7 @@ spec:
       middlewares:
         - name: auth-middleware
       services:
-        - name: blog-svc
+        - name: blog
           port: 8080
 
     - match: PathPrefix(`/oauth2/`)

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blog
+  namespace: dc1
+spec:
+  selector:
+    matchLabels:
+      app: blog
+  template:
+    metadata:
+      labels:
+        app: blog
+    spec:
+      containers:
+      - name: blog
+        image: blog:dev
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        envFrom:
+          - secretRef:
+              name: blog-secret
+        env:
+          - name: REALM
+            value: "dc1"
+          - name: BLOG_HTTP_PORT
+            value: "8080"
+          - name: BLOG_DB_URL
+            value: "jdbc:postgresql://blog-db-rw:5432/blog"
+
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blog
+  namespace: dc1
+spec:
+  type: ClusterIP
+  selector:
+    app: blog
+  ports:
+  - port: 8080
+    targetPort: 8080
+    name: http
+

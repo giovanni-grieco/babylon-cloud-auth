@@ -6,6 +6,8 @@ apply() {
     ns=$1
     helm install traefik traefik/traefik -n $ns -f k8s/$ns/traefik/values.yml 
     kubectl apply -f k8s/$ns/mock/mock.yml -n $ns
+    kubectl apply -f k8s/$ns/blog/blog-db.yml -n $ns
+    kubectl apply -f k8s/$ns/blog/blog.yml -n $ns
     kubectl apply -f k8s/$ns/oauth2-proxy/oauth2-proxy.yml -n $ns
     kubectl apply -f k8s/$ns/traefik/traefik.yml -n $ns
 }

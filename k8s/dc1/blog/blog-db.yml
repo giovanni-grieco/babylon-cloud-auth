@@ -1,0 +1,17 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: blog-db
+  namespace: dc1
+spec:
+  instances: 1
+
+  bootstrap:
+    initdb:
+      database: blog
+      owner: blog
+      secret:
+        name: blog-db-secret
+
+  storage:
+    size: 1Gi

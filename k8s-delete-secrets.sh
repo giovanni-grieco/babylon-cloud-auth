@@ -2,6 +2,8 @@
 delete_secret() {
     ns=$1
     kubectl delete -f k8s/$ns/oauth2-proxy/realm-oauth2-proxy-secret.yml -n $ns
+    kubectl delete -f k8s/$ns/blog/blog-secret.yml -n $ns
+    kubectl delete -f k8s/$ns/blog/blog-db-secret.yml -n $ns
 }
 
 delete_central_secret() {
