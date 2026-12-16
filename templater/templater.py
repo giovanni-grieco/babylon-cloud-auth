@@ -4,7 +4,6 @@ based on secret and changing values
 """
 from pathlib import Path
 from string import Template
-from dotenv import dotenv_values
 import argparse
 import sys
 
@@ -18,13 +17,21 @@ parser.add_argument("template", type=str, help="path to template file. Template 
 
 args = parser.parse_args()
 
+env_path = Path(args.envfile)
 
+env = {}
 
-env = {
-    key: value
-    for key, value in dotenv_values(args.envfile).items()
-    if value is not None
-}
+with open(env_path) as env_file:
+    lines = env_file.readlines()
+    for line in lines:
+        tokens = line.split("=")
+        key = tokens[0].strip().removesuffix('\n')
+        value = tokens[1].strip().removesuffix('\n')
+        if key in env.keys():
+            print(f"Error: key '{key}' found more than once")
+            sys.exit(1)
+        env[key]=value
+
 if not env:
     print(f"No environment variables found at {args.envfile}")
     sys.exit(1)

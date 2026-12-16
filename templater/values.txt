@@ -1,0 +1,2 @@
+NAME=Alice
+NAME2=Bob
