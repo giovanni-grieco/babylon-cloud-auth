@@ -49,12 +49,19 @@ spec:
             - name: realm-import
               mountPath: /opt/keycloak/data/import
               readOnly: true
+            - name: vault
+              mountPath: /opt/keycloak/secrets
+              readOnly: true
           envFrom:
             - secretRef:
                 name: auth-secret
           env:
             - name: HRD_ORACLE_URL
               value: "http://control-plane.control-plane.svc.cluster.local:8081/api/v1/discover"
+            - name: KC_VAULT
+              value: "file"
+            - name: KC_VAULT_DIR
+              value: "/opt/keycloak/secrets"
             - name: KC_DB
               value: "postgres"
             - name: KC_DB_URL

@@ -14,6 +14,35 @@ spec:
       containers:
       - name: control-plane
         image: control-plane:dev
+        ports:
+        - containerPort: 8080
+        envFrom:
+          - secretRef:
+              name: control-plane-secret
+        env:
+          - name: ADDRESS
+            value: "0.0.0.0"
+          - name: WEB_PORT
+            value: "8080"
+          - name: REST_PORT
+            value: "8081"
+          - name: CP_CONFIG
+            value: "/etc/control-plane/config.json"
+          - name: POSTGRES_HOST
+            value: "control-plane-db-cluster-rw"
+          - name: POSTGRES_PORT
+            value: "5432"
+          - name: POSTGRES_USER
+            value: "control-plane"
+          - name: POSTGRES_DB
+            value: "control-plane"
+          - name: POSTGRES_SSL_MODE
+            value: disable
+          - name: TZ
+            value: Europe/Rome
+          - name: TIMEZONE
+            value: Europe/Rome
+
         resources:
           requests:
             memory: "64Mi"
@@ -21,13 +50,20 @@ spec:
           limits:
             memory: "128Mi"
             cpu: "500m"
-        ports:
-        - containerPort: 8080
+        volumeMounts:
+          - name: config
+            mountPath: /etc/control-plane/
+            readOnly: true  
+      volumes:
+        - name: config
+          configMap:
+            name: control-plane-cfg
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: control-plane-svc
+  name: control-plane
 spec:
   type: ClusterIP
   selector:
@@ -35,4 +71,28 @@ spec:
   ports:
   - port: 8080
     targetPort: 8080
+    name: http
+  - port: 8081
+    targetPort: 8081
+    name: rest
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: control-plane-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: control-plane
+  minReplicas: 1
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+
 

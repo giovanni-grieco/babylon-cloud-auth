@@ -64,10 +64,6 @@ spec:
                 name: realm-oauth2-proxy-secrets
         ports:
         - containerPort: 4180
-        volumeMounts:
-            - name: config
-              mountPath: /etc/oauth2-proxy
-              readOnly: true
         resources:
           requests:
             memory: "64Mi"
@@ -75,6 +71,10 @@ spec:
           limits:
             memory: "128Mi"
             cpu: "500m"
+        volumeMounts:
+            - name: config
+              mountPath: /etc/oauth2-proxy
+              readOnly: true
       volumes:
           - name: config
             configMap:

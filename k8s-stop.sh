@@ -18,6 +18,9 @@ delete_central(){
 }
 
 delete_control_plane(){
+    kubectl delete -f k8s/control-plane/control-plane.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane-cfg.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane-db.yml -n control-plane
     kubectl delete -f k8s/control-plane/auth-db.yml -n control-plane
 }
 

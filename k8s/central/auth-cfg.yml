@@ -2824,7 +2824,7 @@ data:
           "alias": "babylon-hrd-config",
           "config": {
             "oracle.secret": "${vault.CONTROL-PLANE-CLIENT-SECRET}",
-            "oracle.url": "http://control-plane:8081/api/v1/discover",
+            "oracle.url": "http://control-plane.control-plane.svc.cluster.local:8081/api/v1/discover",
             "oracle.timeoutMs": "2000"
           }
         },

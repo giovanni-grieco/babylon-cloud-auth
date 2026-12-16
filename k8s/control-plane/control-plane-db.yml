@@ -1,0 +1,17 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: control-plane-db-cluster
+  namespace: control-plane
+spec:
+  instances: 3
+
+  bootstrap:
+    initdb:
+      database: control-plane
+      owner: control-plane
+      secret:
+        name: control-plane-db-secret
+
+  storage:
+    size: 1Gi
