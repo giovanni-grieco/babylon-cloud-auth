@@ -10,10 +10,14 @@ apply() {
     kubectl apply -f k8s/$ns/blog/blog.yml -n $ns
     kubectl apply -f k8s/$ns/oauth2-proxy/oauth2-proxy.yml -n $ns
     kubectl apply -f k8s/$ns/traefik/traefik.yml -n $ns
+    kubectl apply -f k8s/$ns/auth/auth-db.yml -n $ns
+    kubectl apply -f k8s/$ns/auth/auth-cfg.yml -n $ns
+    kubectl apply -f k8s/$ns/auth/auth.yml -n $ns
 }
 
 apply_edge() {
     kubectl apply -f k8s/edge/nginx.yml -n edge
+    kubectl apply -f k8s/edge/mailpit.yml -n edge
 }
 
 apply_central() {

@@ -1,15 +1,19 @@
 delete_realm(){
     ns=$1
+    kubectl delete -f k8s/$ns/auth/auth.yml -n $ns
+    kubectl delete -f k8s/$ns/auth/auth-cfg.yml -n $ns
+    kubectl delete -f k8s/$ns/auth/auth-db.yml -n $ns
+    kubectl delete -f k8s/$ns/traefik/traefik.yml -n $ns
     kubectl delete -f k8s/$ns/mock/mock.yml -n $ns
     kubectl delete -f k8s/$ns/blog/blog.yml -n $ns
     kubectl delete -f k8s/$ns/blog/blog-db.yml -n $ns
     kubectl delete -f k8s/$ns/oauth2-proxy/oauth2-proxy.yml -n $ns
-    kubectl delete -f k8s/$ns/traefik/traefik.yml -n $ns
     helm uninstall traefik -n $ns
     
 }
 
 delete_edge(){
+    kubectl delete -f k8s/edge/mailpit.yml -n edge
     kubectl delete -f k8s/edge/nginx.yml -n edge
 }
 

@@ -9,7 +9,7 @@ data:
       {
         "id": "dc-1",
         "name": "DC 1",
-        "baseURL": "http://auth.dc1.svc.cluster.local",
+        "baseURL": "http://auth.dc1.svc.cluster.local:8080",
         "realm": "babylon",
         "clientID": "control-plane",
         "secretEnv": "DC1_CONTROL_PLANE_KEYCLOAK_CLIENT_SECRET"
@@ -17,7 +17,7 @@ data:
       {
         "id": "dc-2",
         "name": "DC 2",
-        "baseURL": "http://auth.dc2.svc.cluster.local",
+        "baseURL": "http://auth.dc2.svc.cluster.local:8080",
         "realm": "babylon",
         "clientID": "control-plane",
         "secretEnv": "DC2_CONTROL_PLANE_KEYCLOAK_CLIENT_SECRET"

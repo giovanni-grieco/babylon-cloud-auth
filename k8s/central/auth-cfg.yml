@@ -1715,7 +1715,7 @@ data:
         "strictTransportSecurity": "max-age=31536000; includeSubDomains"
       },
       "smtpServer": {
-        "host": "mailpit",
+        "host": "mailpit.edge.svc.cluster.local",
         "from": "no-reply@babylon.test",
         "fromDisplayName": "Babylon",
         "port": "1025"
