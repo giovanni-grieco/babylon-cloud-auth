@@ -1,0 +1,130 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-cfg
+  namespace: dc2
+data:
+  auth-config.json: |
+    {
+      "realm": "babylon",
+      "enabled": true,
+      "sslRequired": "none",
+      "organizationsEnabled": true,
+      "registrationAllowed": false,
+      "verifyEmail": true,
+      "loginWithEmailAllowed": true,
+      "duplicateEmailsAllowed": false,
+      "accessTokenLifespan": 300,
+      "ssoSessionIdleTimeout": 1800,
+      "ssoSessionMaxLifespan": 36000,
+      "smtpServer": {
+        "host": "mailpit",
+        "port": "1025",
+        "from": "no-reply@babylon.test",
+        "fromDisplayName": "Babylon"
+      },
+      "groups": [
+        {
+          "name": "service-a"
+        },
+        {
+          "name": "service-b"
+        }
+      ],
+      "clients": [
+        {
+          "clientId": "central-broker",
+          "name": "Central Keycloak",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "secret": "${vault.CENTRAL-KEYCLOAK-DC2-BROKER-SECRET}",
+          "standardFlowEnabled": true,
+          "implicitFlowEnabled": false,
+          "directAccessGrantsEnabled": false,
+          "serviceAccountsEnabled": false,
+          "fullScopeAllowed": false,
+          "redirectUris": [
+            "http://auth.babylon.test/realms/babylon/broker/dc-2/endpoint"
+          ],
+          "webOrigins": [],
+          "defaultClientScopes": [
+            "basic",
+            "email"
+          ],
+          "optionalClientScopes": [],
+          "frontchannelLogout": false,
+          "attributes": {
+            "pkce.code.challenge.method": "S256",
+            "post.logout.redirect.uris": "http://auth.babylon.test/realms/babylon/broker/dc-2/endpoint/logout_response",
+            "backchannel.logout.url": "http://auth.babylon.test/realms/babylon/protocol/openid-connect/logout/backchannel-logout",
+            "backchannel.logout.session.required": "true",
+            "backchannel.logout.revoke.offline.tokens": "true"
+          },
+          "protocolMappers": [
+            {
+              "name": "groups",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-group-membership-mapper",
+              "config": {
+                "claim.name": "groups",
+                "full.path": "false",
+                "id.token.claim": "true",
+                "access.token.claim": "false",
+                "userinfo.token.claim": "false"
+              }
+            }
+          ]
+        },
+        {
+          "clientId": "control-plane",
+          "name": "Control plane (provisioning)",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "secret": "${vault.DC2-CONTROL-PLANE-KEYCLOAK-CLIENT-SECRET}",
+          "serviceAccountsEnabled": true,
+          "standardFlowEnabled": false,
+          "implicitFlowEnabled": false,
+          "directAccessGrantsEnabled": false,
+          "redirectUris": [],
+          "webOrigins": []
+        }
+      ],
+      "users": [
+        {
+          "username": "bob",
+          "email": "bob@dc2.test",
+          "firstName": "Bob",
+          "lastName": "Test",
+          "enabled": true,
+          "emailVerified": true,
+          "groups": [
+            "service-b"
+          ],
+          "credentials": [
+            {
+              "type": "password",
+              "value": "bob",
+              "temporary": false
+            }
+          ],
+          "realmRoles": [
+            "default-roles-babylon"
+          ]
+        },
+        {
+          "username": "service-account-control-plane",
+          "enabled": true,
+          "serviceAccountClientId": "control-plane",
+          "clientRoles": {
+            "realm-management": [
+              "view-users",
+              "manage-users",
+              "query-groups"
+            ]
+          }
+        }
+      ]
+    }
+
