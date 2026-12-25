@@ -4,23 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create a post</title>
+    <style>
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .field {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            align-items: start;
+            gap: 0.5rem;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 480px) {
+            .field {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <main>
         <h1>Create a post</h1>
         <form th:action="@{/posts}" method="post">
-            <p>
+            <div class="field">
                 <label for="title">Title</label>
                 <input id="title" name="title" type="text" required>
-            </p>
-            <p>
+            </div>
+            <div class="field">
                 <label for="access_list">Access List</label>
                 <input id="access_list" name="access_list" type="text">
-            </p>
-            <p>
+            </div>
+            <div class="field">
                 <label for="body">Post</label>
                 <textarea id="body" name="body" rows="10" required></textarea>
-            </p>
+            </div>
             <button type="submit">Publish post</button>
         </form>
         <p><a th:href="@{/posts}">Cancel</a></p>
