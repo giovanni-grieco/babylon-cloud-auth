@@ -52,3 +52,7 @@ sys.exit("coredns: no anchor found in the Corefile")
 }
 
 configure_dns_aliases
+
+#sleeptime=5
+#echo "sleeping for $sleeptime seconds"
+#sleep "$sleeptime"

@@ -65,7 +65,7 @@ spec:
             - name: KC_DB_URL
               value: "jdbc:postgresql://auth-db-cluster-rw:5432/auth"
             - name: KC_HOSTNAME
-              value: "auth.babylon.test"
+              value: "auth.dc1.babylon.test"
             - name: KC_PROXY_HEADERS
               value: "xforwarded"
             - name: KC_HTTP_ENABLED
