@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-proxy
+  namespace: control-plane
+spec:
+  selector:
+    matchLabels:
+      app: auth-proxy
+  template:
+    metadata:
+      labels:
+        app: auth-proxy
+    spec:
+      containers:
+      - name: auth-proxy
+        image: quay.io/oauth2-proxy/oauth2-proxy:v7.12.0
+        args:
+            - --config=/etc/oauth2-proxy/auth-proxy-cfg.cfg
+        envFrom:
+            - secretRef:
+                name: auth-proxy-secret
+        ports:
+        - containerPort: 4180
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        volumeMounts:
+            - name: config
+              mountPath: /etc/oauth2-proxy
+              readOnly: true
+      volumes:
+          - name: config
+            configMap:
+              name: auth-proxy-cfg
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-proxy
+  namespace: control-plane
+spec:
+  type: ClusterIP
+  selector:
+    app: auth-proxy
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 4180
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: auth-proxy-hpa
+  namespace: control-plane
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: auth-proxy
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70

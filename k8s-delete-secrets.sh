@@ -17,10 +17,12 @@ delete_central_secret() {
 }
 
 delete_control_plane_secret() {
-    kubectl delete -f k8s/control-plane/auth-db-secret.yml -n control-plane
-    kubectl delete -f k8s/control-plane/auth-secret.yml -n control-plane
-    kubectl delete -f k8s/control-plane/control-plane-db-secret.yml -n control-plane
-    kubectl delete -f k8s/control-plane/control-plane-secret.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth/auth-db-secret.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth/auth-secret.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth/auth-vault.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth-proxy/auth-proxy-secret.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane/control-plane-db-secret.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane/control-plane-secret.yml -n control-plane
 }
 
 delete_secret dc1

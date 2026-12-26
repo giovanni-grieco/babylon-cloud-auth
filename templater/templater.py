@@ -50,6 +50,9 @@ with open(template_path) as template_file:
     except KeyError as e:
         print(f"Error: missing value for placeholder '{e.args[0]}' in {template_path}")
         sys.exit(1)
+    except ValueError as e:
+        print("Error: e")
+        print("Continuining")
 
 output_path = template_path.with_suffix("")  # strips the trailing '.template'
 

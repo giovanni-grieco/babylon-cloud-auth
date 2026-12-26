@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: control-plane
+  namespace: control-plane
 spec:
   selector:
     matchLabels:
@@ -16,6 +17,7 @@ spec:
         image: control-plane:dev
         ports:
         - containerPort: 8080
+        - containerPort: 8081
         envFrom:
           - secretRef:
               name: control-plane-secret
@@ -64,6 +66,21 @@ apiVersion: v1
 kind: Service
 metadata:
   name: control-plane
+  namespace: control-plane
+spec:
+  type: ClusterIP
+  selector:
+    app: control-plane
+  ports:
+  - port: 8081
+    targetPort: 8081
+    name: rest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: control-plane-internal
+  namespace: control-plane
 spec:
   type: ClusterIP
   selector:
@@ -72,14 +89,13 @@ spec:
   - port: 8080
     targetPort: 8080
     name: http
-  - port: 8081
-    targetPort: 8081
-    name: rest
 ---
+
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: control-plane-hpa
+  namespace: control-plane
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

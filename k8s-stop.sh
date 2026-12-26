@@ -24,10 +24,14 @@ delete_central(){
 }
 
 delete_control_plane(){
-    kubectl delete -f k8s/control-plane/control-plane.yml -n control-plane
-    kubectl delete -f k8s/control-plane/control-plane-cfg.yml -n control-plane
-    kubectl delete -f k8s/control-plane/control-plane-db.yml -n control-plane
-    kubectl delete -f k8s/control-plane/auth-db.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane/control-plane.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane/control-plane-cfg.yml -n control-plane
+    kubectl delete -f k8s/control-plane/control-plane/control-plane-db.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth-proxy/auth-proxy.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth-proxy/auth-proxy-cfg.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth/auth.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth/auth-cfg.yml -n control-plane
+    kubectl delete -f k8s/control-plane/auth/auth-db.yml -n control-plane
 }
 
 delete_realm dc1

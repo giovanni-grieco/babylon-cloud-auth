@@ -71,7 +71,7 @@ data:
         # Control plane app (control-plane.babylon.test)
         upstream control_plane {
             zone control_plane 64k;
-            server control-plane.control-plane.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
+            server auth-proxy.control-plane.svc.cluster.local:8080 resolve max_fails=3 fail_timeout=10s;
         }
 
         server {

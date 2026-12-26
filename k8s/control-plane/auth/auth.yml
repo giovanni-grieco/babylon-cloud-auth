@@ -1,0 +1,145 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth
+  namespace: control-plane
+  labels:
+    app: auth
+spec:
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    app: auth
+  ports:
+    # Headless: DNS returns the pod IPs and there is no port translation, so
+    # clients must dial the container port directly.
+    - name: http
+      port: 8080
+    - name: jgroups
+      port: 7800
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: auth
+  namespace: control-plane
+spec:
+  serviceName: auth
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: auth
+          image: quay.io/keycloak/keycloak:26.7.0
+          args: ["start", "--import-realm"]
+          ports:
+            - containerPort: 8080
+              name: http
+            - containerPort: 7800
+              name: jgroups
+            - containerPort: 9000
+              name: management
+          volumeMounts:
+            - name: realm-import
+              mountPath: /opt/keycloak/data/import
+              readOnly: true
+            - name: vault
+              mountPath: /opt/keycloak/secrets
+              readOnly: true
+          envFrom:
+            - secretRef:
+                name: auth-secret
+          env:
+            - name: KC_VAULT
+              value: "file"
+            - name: KC_VAULT_DIR
+              value: "/opt/keycloak/secrets"
+            - name: KC_DB
+              value: "postgres"
+            - name: KC_DB_URL
+              value: "jdbc:postgresql://auth-db-cluster-rw:5432/auth"
+            - name: KC_HOSTNAME
+              value: "auth.control-plane.babylon.test"
+            - name: KC_PROXY_HEADERS
+              value: "xforwarded"
+            - name: KC_HTTP_ENABLED
+              value: "true"
+            - name: KC_HEALTH_ENABLED
+              value: "true"
+            - name: KC_METRICS_ENABLED
+              value: "true"
+            - name: KC_CACHE
+              value: "ispn"
+            - name: KC_CACHE_STACK
+              value: "kubernetes"
+            - name: jgroups.dns.query
+              value: "auth.control-plane.svc.cluster.local"
+            - name: JAVA_OPTS_KC_HEAP
+              value: "-XX:MaxRAMPercentage=70.0"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 9000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 9000
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            failureThreshold: 5
+          startupProbe:
+            httpGet:
+              path: /health/started
+              port: 9000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 30
+      volumes:
+        - name: realm-import
+          configMap:
+            name: auth-cfg
+        - name: vault
+          secret:
+            secretName: auth-vault
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: auth-hpa
+  namespace: control-plane
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: auth
+  minReplicas: 1
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
